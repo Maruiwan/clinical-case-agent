@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#126451"><title>临床问答 · 病例库工作台</title><link rel="stylesheet" href="./styles.css"><script src="./app.js" defer></script></head>
+<body>
+<svg class="icon-defs" aria-hidden="true"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 10h8M8 14h5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-.6 3-2.6 1.5L3 6.5l-2 3.4 2.2 2.1v3L1 17.1l2 3.4 2.8-1 2.6 1.5.6 3h4l.6-3 2.6-1.5 2.8 1 2-3.4-2.2-2.1v-3L21 9.9l-2-3.4-2.8 1L13.6 6 13 3Z" transform="translate(1 -1) scale(.93)"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 12h8M8 16h6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></symbol>
+</defs></svg>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="./" aria-label="病例库工作台首页"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>病例库<span class="brand-sub">CLINICAL WORKSPACE</span></span></a>
+  <button class="new-button" id="new-chat"><svg><use href="#i-plus"/></svg>新建临床问答<span>⌘ K</span></button>
+  <nav aria-label="主导航"><button class="nav-item active" data-view="chat"><svg><use href="#i-chat"/></svg>临床问答<span class="nav-dot"></span></button><button class="nav-item" data-view="search"><svg><use href="#i-search"/></svg>病例检索</button><button class="nav-item" data-view="knowledge"><svg><use href="#i-book"/></svg>知识库概览</button></nav>
+  <div class="history-heading">本次会话 <span id="history-count">0</span></div><div id="history-list" class="history-list"><p class="history-empty">你的临床提问将显示在这里</p></div>
+  <div class="sidebar-bottom"><div class="knowledge-status"><span class="database-icon"><svg><use href="#i-book"/></svg></span><div><strong>丁香园病例知识库</strong><p><span class="status-dot"></span><span id="sidebar-status">正在连接本地索引</span></p></div></div><button class="settings-button" id="settings-button"><svg><use href="#i-settings"/></svg>服务与模型设置<svg class="end-icon"><use href="#i-chevron"/></svg></button><div class="session-note"><svg><use href="#i-shield"/></svg>会话仅保留在当前页面</div></div>
+</aside>
+<div class="main-shell">
+  <header class="topbar"><div class="breadcrumb"><button class="icon-button mobile-menu" id="menu-button" aria-label="展开导航"><svg><use href="#i-menu"/></svg></button><span>工作台</span><span class="slash">/</span><strong id="page-label">临床问答</strong></div><div class="topbar-actions"><span class="connection-badge" id="connection-badge"><span class="status-dot"></span>连接知识库中</span><button class="help-button" id="help-button"><svg><use href="#i-info"/></svg><span>使用说明</span></button><div class="avatar" aria-label="医生工作空间">医</div></div></header>
+  <main id="main-content">
+    <section id="query-view" class="workspace">
+      <div id="welcome" class="welcome"><div class="eyebrow"><span class="small-flower">✳</span> 真实病例 · 临床参考</div><h1>从真实病例，<span>找到临床线索。</span></h1><p class="hero-description">描述你正在遇到的患者，让相似病例与临床证据帮助你拓展思路。<br>每一条病例依据，都可以回到原文核对。</p>
+        <div class="hero-stats"><span><strong id="stat-posts">—</strong> 篇真实病例</span><i></i><span><strong id="stat-replies">—</strong> 条医生讨论</span><i></i><span><svg><use href="#i-link"/></svg>原文可追溯</span></div>
+      </div>
+      <form id="query-form" class="query-card"><div class="query-card-label"><span><svg><use href="#i-file"/></svg><strong id="query-label">描述当前患者</strong></span><span class="optional-note">更完整的信息，带来更贴近的病例</span></div><label for="question" class="sr-only">患者情况与临床问题</label><textarea id="question" maxlength="5000" placeholder="例如：女性，35岁，发热6天，伴全身皮疹，抗感染治疗后无明显改善。还应考虑哪些诊断，需要补充什么检查？" required></textarea>
+        <div class="patient-fields"><span class="fields-label">患者信息</span><label>年龄<input id="patient-age" type="number" min="0" max="120" placeholder="岁" aria-label="患者年龄"></label><label>性别<select id="patient-sex" aria-label="患者性别"><option value="">未填写</option><option>男</option><option>女</option></select></label><label class="duration-field">病程<input id="patient-duration" maxlength="60" placeholder="如 6天" aria-label="患者病程"></label><span class="field-optional">选填，可从描述中识别</span></div>
+        <div class="query-toolbar"><div class="query-options"><label class="option-chip"><input type="checkbox" id="include-replies" checked><svg><use href="#i-chat"/></svg>参考病例回帖</label><label class="option-chip" id="online-option"><input type="checkbox" id="online-search"><svg><use href="#i-globe"/></svg>联网查指南<span class="mini-label" id="online-label">需连接模型</span></label></div><button class="primary-button" type="submit" id="submit-button"><span>检索并分析</span><svg><use href="#i-arrow"/></svg></button><button type="button" class="stop-button hidden" id="stop-button">停止</button></div>
+      </form><div class="below-composer"><span><svg><use href="#i-shield"/></svg>请使用脱敏后的患者描述</span><span><kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 提交</span></div>
+      <div id="inline-error" class="inline-error hidden" role="alert"></div>
+      <section id="suggestions" class="suggestions"><div class="section-heading"><h2>从一个临床问题开始</h2><span>试试这些提问</span></div><div class="suggestion-grid"><button class="suggestion-card" data-example="rash"><span class="example-icon rose"><svg><use href="#i-search"/></svg></span><span class="example-category">鉴别诊断</span><strong>发热伴皮疹，下一步怎么查？</strong><p>寻找症状组合相似的病例与诊断线索</p><svg class="example-arrow"><use href="#i-arrow"/></svg></button><button class="suggestion-card" data-example="abdomen"><span class="example-icon amber"><svg><use href="#i-file"/></svg></span><span class="example-category">相似病例</span><strong>腹痛、呕吐，有哪些容易漏诊？</strong><p>比较患者背景、病程及关键检查</p><svg class="example-arrow"><use href="#i-arrow"/></svg></button><button class="suggestion-card" data-example="conscious"><span class="example-icon blue"><svg><use href="#i-chat"/></svg></span><span class="example-category">临床思路</span><strong>突发意识不清，如何寻找线索？</strong><p>结合真实病例，梳理关键信息</p><svg class="example-arrow"><use href="#i-arrow"/></svg></button></div></section>
+      <section id="progress" class="progress-card hidden" aria-live="polite"><span class="spinner"></span><div><strong id="progress-title">正在解析患者信息</strong><p id="progress-description">从本地病例库检索相关正文，并比较临床线索</p></div></section>
+      <section id="results" class="results hidden" aria-live="polite"></section>
+      <div id="welcome-note" class="welcome-note"><div><svg><use href="#i-book"/></svg><strong>真实经验，有据可查</strong><p>病例正文与医生回帖分开引用，保留原文语境。</p></div><div><svg><use href="#i-globe"/></svg><strong>指南资料，独立核验</strong><p>连接模型后，可联网检索指南及药品说明书。</p></div><div><svg><use href="#i-shield"/></svg><strong>关注异同，辅助判断</strong><p>相似病例提供参考，同时呈现患者差异与信息缺口。</p></div></div>
+    </section>
+    <section id="knowledge-view" class="knowledge-view hidden"></section>
+  </main><footer class="app-footer">病例经验用于拓展临床思路，请结合当前患者信息与最新证据综合判断。<span>病例库工作台 · v0.1</span></footer>
+</div></div>
+<div id="drawer-backdrop" class="drawer-backdrop hidden"></div><aside id="case-drawer" class="case-drawer hidden" aria-label="病例原文" aria-modal="true" role="dialog" tabindex="-1"><div id="drawer-content"></div></aside>
+<dialog id="settings-dialog" class="settings-dialog"><form method="dialog" class="dialog-top"><div><span class="eyebrow">WORKSPACE SETTINGS</span><h2>连接你的临床工作台</h2></div><button class="icon-button" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></form><div class="settings-body"><section><h3><svg><use href="#i-book"/></svg>知识库服务</h3><p>本地运行时自动连接。线上页面可连接部署后的受保护病例服务。</p><label class="form-label">服务地址<input id="backend-url" type="url" placeholder="留空使用当前站点，或 https://你的服务地址"></label><label class="form-label">服务访问令牌<span class="label-hint">如果后端启用了访问保护</span><input id="backend-token" type="password" autocomplete="off" placeholder="仅在当前页面内存中保留"></label></section><section><h3><svg><use href="#i-spark"/></svg>临床回答模型<span class="optional-badge">可选</span></h3><p>连接后，可基于检索病例生成回答。仅检索病例无需模型。</p><label class="form-label">接口类型<select id="model-protocol"><option value="responses">OpenAI Responses · 支持联网检索</option><option value="chat">OpenAI 兼容接口 · 病例问答</option></select></label><label class="form-label">API 地址<input id="model-base" type="url" value="https://api.openai.com/v1"></label><div class="settings-columns"><label class="form-label">模型名称<input id="model-name" placeholder="填写你有权限使用的模型"></label><label class="form-label">API Key<input id="model-key" type="password" autocomplete="off" placeholder="sk-…"></label></div><p class="settings-privacy"><svg><use href="#i-shield"/></svg>密钥仅保留在当前页面内存。生成回答时，患者描述及选中病例会发送至你配置的模型服务。</p></section><div id="settings-error" class="inline-error hidden" role="alert"></div></div><div class="dialog-footer"><button class="text-button" id="clear-settings">清除连接</button><button class="primary-button" id="save-settings">保存并连接<svg><use href="#i-arrow"/></svg></button></div></dialog>
+<dialog id="help-dialog" class="help-dialog"><form method="dialog" class="dialog-top"><h2>让病例更贴近当前患者</h2><button class="icon-button" aria-label="关闭说明"><svg><use href="#i-close"/></svg></button></form><div class="help-body"><ol><li><strong>描述患者</strong><p>提供年龄、性别、主诉、病程、重要阳性和阴性症状，以及检查或治疗反应。</p></li><li><strong>比较相似病例</strong><p>系统先检索标题与正文，再比较症状和人口学线索。点击病例可核对完整正文及导出的回帖。</p></li><li><strong>生成有来源的回答</strong><p>连接模型后，生成带病例引用的分析；启用联网检索时，指南与说明书来源单独展示。</p></li></ol><div class="help-boundary">当前索引包含规则提取的线索，尚未完成临床语义核定。回帖作者与时间未知，图片内容尚未读取。页面会如实保留这些限制。</div></div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+</body></html>
