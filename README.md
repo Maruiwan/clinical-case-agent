@@ -21,19 +21,30 @@ python3 app.py --port 8765
 - 相似病例卡片、原文引用位置、患者差异与缺失信息提示。
 - 原文抽屉；正文和导出回帖独立呈现。
 - 本页会话历史、复制回答、导出检索结果、手机布局。
-- 可选 OpenAI Responses 或兼容 Chat Completions 模型接口。
-- OpenAI Responses模式下可执行联网检索，限定官方机构来源，并展示返回的URL引用。
+- 默认使用通义千问 `qwen-max`，也可选择 OpenAI Responses 或自定义兼容接口。
+- 「联网查指南」默认开启。后端直接检索公开资料，显示可核对的原文链接。
+- 同一临床会话中，同一个帖子在各轮回答和病例卡片中使用同一个编号。
 - 受保护的知识库HTTP服务：访问令牌、显式跨域白名单及主机名白名单。
 
 未配置模型时，网页提供真实病例检索，并标注临床回答尚未生成，不使用预置医学回答伪装模型输出。尚未配置服务的线上页面会显示“待连接知识库”。
 
+## 患者管理
+
+患者管理支持按脱敏代称或主诉查找档案、编辑、归档及恢复。可以从档案发起临床问答，也可以先提问，再点击「加入患者档案」，选择已有患者或新建患者。会话中的提问、已有回答及病例依据会出现在「关联问答」，之后的追问自动保存。患者档案及关联会话默认保存在本机 `data/patients.sqlite`，可通过 `CASE_AGENT_PATIENT_DB_PATH` 指定位置。未关联患者的会话仍保留在当前页面。
+
+部署时病例索引可使用只读挂载，患者数据库需要单独的可写私有卷。共享服务使用一个服务访问令牌，持有该令牌的用户可访问同一服务上的患者档案。
+
 ## 模型连接
 
-在网页“服务与模型设置”中填写接口、模型名称和API Key。密钥及会话不写入浏览器持久存储。生成回答时，患者描述和召回病例会发送至配置的模型服务。
+打开网页「服务与模型设置」。默认已经填好通义千问接口、`https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions` 和 `qwen-max`，填入阿里云百炼 API Key 后保存即可。生成回答时，患者描述和召回病例会发送至配置的模型服务。页面刷新后需要重新填写 API Key。
 
-也可以在后端环境中设置 `CASE_AGENT_API_KEY`、`CASE_AGENT_MODEL`、`CASE_AGENT_BASE_URL`。后端不会把服务端密钥返回前端。
+也可以在后端环境中设置 `CASE_AGENT_API_KEY`、`CASE_AGENT_MODEL`、`CASE_AGENT_BASE_URL` 和 `CASE_AGENT_PROTOCOL`。`CASE_AGENT_PROTOCOL` 可取 `qwen`、`responses` 或 `chat`。后端密钥只与服务端配置配合使用。
 
-指南与说明书通过 [OpenAI Responses Web Search](https://developers.openai.com/api/docs/guides/tools-web-search) 查询，当前仅官方OpenAI接口开启此能力。自定义兼容接口仅进行病例问答，不伪造联网结果。
+## 联网查指南
+
+浏览器提交临床问题后，由 Python 后端直接查询 PubMed 和 DailyMed。检索无需搜索密钥。开启此选项时，后端向搜索接口发送从问题中识别出的通用医学词，并按文献编号获取已匹配指南的摘要。检索结果可在「指南与说明书」查看。配置模型后，生成回答也会参考本轮检索到的外部资料。[PubMed E-utilities](https://www.ncbi.nlm.nih.gov/sites/books/NBK25499/) · [DailyMed 说明书接口](https://dailymed.nlm.nih.gov/dailymed/webservices-help/v2/spls_api.cfm)
+
+自动检索覆盖内置词表中的常见疾病、症状和药品。指南来自公开文献索引，DailyMed 提供美国说明书。
 
 ## GitHub 与线上部署
 
@@ -47,6 +58,8 @@ python3 app.py --port 8765
 docker build -t clinical-case-workbench .
 docker run --rm -p 8765:8765 \
   -v /your/private/data:/data:ro \
+  -v clinical-patient-data:/patients \
+  -e CASE_AGENT_PATIENT_DB_PATH=/patients/patients.sqlite \
   -e CASE_AGENT_ACCESS_TOKEN \
   -e CASE_AGENT_ALLOWED_HOSTS=your-api.example.com \
   -e CASE_AGENT_ALLOWED_ORIGINS=https://your-account.github.io \
